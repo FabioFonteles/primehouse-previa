@@ -63,7 +63,7 @@ const selectedItems=()=>[...document.querySelectorAll('.filter-chip[aria-pressed
 const run=()=>{
  const c=$('f-cond').value,q=+$('f-q').value||0,ci=$('f-cid').value,s=+$('f-s').value||0,o=$('f-ord').value;
  const items=selectedItems();
- const r=H.filter(h=>(!c||h.cond===c)&&h.valor>=vmin&&h.valor<=vmax&&h.q>=q&&(!ci||h.cidade===ci)&&h.s>=s&&items.every(k=>houseHasItem(h,k))).sort((a,b)=>o==='desc'?b.valor-a.valor:a.valor-b.valor);
+ const r=H.filter(h=>(!c||h.cond===c)&&h.valor>=vmin&&h.valor<=vmax&&(!q||(h.q!=null&&h.q>=q))&&(!ci||h.cidade===ci)&&(!s||(h.s!=null&&h.s>=s))&&items.every(k=>houseHasItem(h,k))).sort((a,b)=>o==='desc'?b.valor-a.valor:a.valor-b.valor);
  $('grid').innerHTML=r.length?r.map(cardHTML).join(''):'<div class="empty">Nenhuma casa com esses filtros no momento. <a class="text-link" href="'+wa('Olá! Procuro uma casa em condomínio fechado.')+'" target="_blank" rel="noreferrer">Fale com o corretor</a></div>';
  $('count').textContent=`${r.length} ${r.length===1?'imóvel':'imóveis'} na seleção`;
  const mc=$('map-count');if(mc)mc.textContent=`${r.length} ${r.length===1?'imóvel':'imóveis'} no mapa`;
@@ -143,7 +143,7 @@ $('q-form').addEventListener('submit',e=>{e.preventDefault();const raw=$('query'
  let r=H.filter(h=>h.valor<=max&&(!qm||h.q>=+qm[1])&&(!sm||h.s>=+sm[1])&&(!conds.length||conds.includes(h.cond))&&(!city||h.cidade===city));
  const score=h=>kws.filter(k=>norm(h.desc+' '+h.nome+' '+(h.dif||[]).join(' ')).includes(k)).length;
  r=r.map(h=>[h,score(h)]).filter(x=>!kws.length||x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].valor-b[0].valor).map(x=>x[0]).slice(0,6);
- $('q-res').innerHTML=r.length?r.map(h=>`<div class="search-result">${cardMedia(h)}<a href="casa.html?id=${encodeURIComponent(h.id)}"><span>Casa no ${esc(h.cond)}<small>${esc(h.cidade)} · ${h.q} quartos · ${suites(h)}${h.area?` · ${m2(h.area)} m²`:''} · ${brl(h.valor)}</small></span></a></div>`).join(''):
+ $('q-res').innerHTML=r.length?r.map(h=>`<div class="search-result">${cardMedia(h)}<a href="casa.html?id=${encodeURIComponent(h.id)}"><span>Casa no ${esc(h.cond)}<small>${esc(h.cidade)}${h.q?` · ${h.q} quartos`:''}${h.s?` · ${suites(h)}`:''}${h.area?` · ${m2(h.area)} m²`:''} · ${brl(h.valor)}</small></span></a></div>`).join(''):
  `<div class="notice">Não encontramos uma casa com essas características no catálogo agora. <a class="text-link" href="${wa('Olá! Procuro uma casa assim: '+raw)}" target="_blank" rel="noreferrer">Fale com o corretor</a></div>`});
 })();
 </script>

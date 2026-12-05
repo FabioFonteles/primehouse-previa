@@ -22,7 +22,9 @@
     if(h.s) bits.push(h.s+' suíte'+(h.s>1?'s':''));
     else if(h.q) bits.push(h.q+' quarto'+(h.q>1?'s':''));
     if(h.area) bits.push(m2(h.area)+' m²');
-    return bits.join(' · ');
+    if(bits.length) return bits.join(' · ');
+    const d=String(h.nome||'').split(' · ').slice(1).join(' · ');
+    return d||'';
   };
   const houseCity=h=>[h.cidade,h.bairro&&h.bairro!=='Centro'?h.bairro:''].filter(Boolean).join(', ');
   const houseLineTxt=h=>`Casa no ${h.cond}, em ${houseCity(h)} — ${houseBrief(h)} · ${brl(h.valor)}`;
@@ -629,14 +631,14 @@ Pode me confirmar um horário?`;
         url,
         address:{'@type':'PostalAddress',addressLocality:c.cidade,addressRegion:'PA',addressCountry:'BR',addressArea:c.bairro||undefined},
         floorSize:c.area?{'@type':'QuantitativeValue',value:c.area,unitCode:'MTK'}:undefined,
-        numberOfRooms:c.q,
+        numberOfRooms:c.q||undefined,
         offers:{'@type':'Offer',price:c.valor,priceCurrency:'BRL',availability:'https://schema.org/InStock',url},
         brand:{'@type':'RealEstateAgent',name:'Prime House',url:SITE+'/'}
       }
     });
     const msg=`Olá! Gostaria de perguntar sobre esta casa:\n${houseLineTxt(c)}\n${url}`;
     const msg2=`Olá! Tenho interesse nesta casa:\n${houseLineTxt(c)}\n${url}`;
-    const stats=[c.area&&[m2(c.area)+' m²','Construção'],[c.q,'Quartos'],[c.s,'Suítes privativas'],[c.vagas,'Vagas cobertas']].filter(Boolean);
+    const stats=[c.area&&[m2(c.area)+' m²','Construção'],c.q&&[c.q,'Quartos'],c.s&&[c.s,'Suítes privativas'],c.vagas&&[c.vagas,'Vagas cobertas']].filter(Boolean);
     const dif=(c.dif||[]).map(d=>d.charAt(0).toUpperCase()+d.slice(1));
     const coords=PH.coordsOf?PH.coordsOf(c):null;
     el.innerHTML=`<a class="text-link" href="index.html#casas">Voltar às casas</a>
