@@ -356,7 +356,7 @@
       const xs=houseHighlights(h);
       return xs.length?`<ul class="ph-chips">${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'—';
     };
-    grid.innerHTML=`<div class="ph-cmp-table-wrap"><table class="ph-cmp-table"><thead><tr><th></th>${list.map(h=>`<td><a class="ph-cmp-photo" href="casa.html?id=${encodeURIComponent(h.id)}"><img src="${esc(h.img[0])}" alt="Fachada da casa no ${esc(h.cond)}"></a><strong>Casa no ${esc(h.cond)}</strong></td>`).join('')}</tr></thead><tbody>
+    grid.innerHTML=`<div class="ph-cmp-table-wrap"><table class="ph-cmp-table"><thead><tr><th></th>${list.map(h=>`<td><a class="ph-cmp-photo" href="/casa/${encodeURIComponent(h.id)}/"><img src="${esc(h.img[0])}" alt="Fachada da casa no ${esc(h.cond)}"></a><strong>Casa no ${esc(h.cond)}</strong></td>`).join('')}</tr></thead><tbody>
       ${row('Condomínio',h=>esc(h.cond))}
       ${row('Cidade / Bairro',h=>esc(houseCity(h)))}
       ${row('Valor',h=>brl(h.valor))}
@@ -366,7 +366,7 @@
       ${row('Suítes',h=>String(h.s||'—'))}
       ${row('Vagas',h=>String(h.vagas||'—'))}
       ${row('Itens de destaque',highlights)}
-      ${row('',h=>`<a class="text-link" href="casa.html?id=${encodeURIComponent(h.id)}">Ver casa</a>`)}
+      ${row('',h=>`<a class="text-link" href="/casa/${encodeURIComponent(h.id)}/">Ver casa</a>`)}
     </tbody></table></div>`;
     $('ph-cmp-cta').innerHTML=`<a class="btn" href="${waCompare(list)}" target="_blank" rel="noreferrer">${I.msg||''} Agendar visita</a>`;
     openModal('ph-cmp-ov');
@@ -393,8 +393,8 @@
       return;
     }
     box.innerHTML=hello+list.map(h=>`<article class="ph-fav-item">
-      <a href="casa.html?id=${encodeURIComponent(h.id)}"><img src="${esc(h.img[0])}" alt="Fachada da casa no ${esc(h.cond)}"></a>
-      <div><a href="casa.html?id=${encodeURIComponent(h.id)}"><strong>Casa no ${esc(h.cond)}</strong></a>
+      <a href="/casa/${encodeURIComponent(h.id)}/"><img src="${esc(h.img[0])}" alt="Fachada da casa no ${esc(h.cond)}"></a>
+      <div><a href="/casa/${encodeURIComponent(h.id)}/"><strong>Casa no ${esc(h.cond)}</strong></a>
       <small>${esc(houseCity(h))} · ${esc(houseBrief(h))}</small>
       <div class="price">${brl(h.valor)}</div></div>
       <button type="button" class="btn-clear" data-fav-rm="${esc(h.id)}">Remover</button>
@@ -419,6 +419,7 @@
     el.textContent=JSON.stringify(data);
   };
   const applySeo=({title,desc,url,image,type,jsonld})=>{
+    if(document.querySelector('meta[name="ph-seo"]'))return; /* página com SEO estático (scripts/gerar_seo.py) */
     if(title)document.title=title;
     if(desc)setMeta('name','description',desc);
     if(url){setLink('canonical',url);setMeta('property','og:url',url)}

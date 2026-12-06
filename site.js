@@ -316,10 +316,10 @@ const condName=c=>c.cond;
 const photoList=c=>Array.isArray(c.img)?c.img.filter(Boolean):[];
 const photoAttr=c=>photoList(c).map(encodeURIComponent).join(' ');
 const cardDots=c=>{const n=photoList(c).length;return n>1?`<span class="card-dots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i===0?' class="on"':''}></i>`).join('')}</span>`:''};
-const cardMedia=c=>`<a class="card-media" href="casa.html?id=${encodeURIComponent(c.id)}" data-photos="${photoAttr(c)}"><span class="card-shots"><img class="card-shot is-on" src="${esc(photoList(c)[0]||'')}" alt="Fachada da casa no ${esc(c.cond)}" loading="lazy"><img class="card-shot" alt="" aria-hidden="true"></span><span class="tag">${esc(c.cond)}</span>${cardDots(c)}</a>`;
+const cardMedia=c=>`<a class="card-media" href="/casa/${encodeURIComponent(c.id)}/" data-photos="${photoAttr(c)}"><span class="card-shots"><img class="card-shot is-on" src="${esc(photoList(c)[0]||'')}" alt="Fachada da casa no ${esc(c.cond)}" loading="lazy"><img class="card-shot" alt="" aria-hidden="true"></span><span class="tag">${esc(c.cond)}</span>${cardDots(c)}</a>`;
 const cardActions=c=>`<div class="card-actions"><button type="button" class="card-act card-fav" data-fav="${esc(c.id)}" aria-label="Salvar nos favoritos" aria-pressed="false" title="Salvar nos favoritos">${I.heart}</button><button type="button" class="card-act card-cmp" data-cmp="${esc(c.id)}" aria-label="Comparar esta casa" aria-pressed="false" title="Comparar">${I.cmp}<span>Comparar</span></button></div>`;
 const cardTitle=c=>{const d=String(c.nome||'').split(' · ').slice(1).join(' · ');if(c.q)return `${esc(c.cond)} · ${c.q} quartos`;return d?`${esc(c.cond)} · ${esc(d)}`:esc(c.cond)};
-const cardHTML=c=>`<article class="card" data-id="${esc(c.id)}">${cardMedia(c)}${cardActions(c)}<div class="card-body"><div class="location">${esc(c.cidade)}${c.bairro&&c.bairro!=='Centro'?' · '+esc(c.bairro):''}</div><h3>${cardTitle(c)}</h3><div class="specs">${c.area?`<span>${I.area}${m2(c.area)} m²</span>`:''}${c.s?`<span>${I.bed}${suites(c)}</span>`:''}${c.vagas?`<span>${I.car}${vagas(c)}</span>`:''}</div><div class="card-bottom"><div class="price">${brl(c.valor)}</div><a href="casa.html?id=${encodeURIComponent(c.id)}" class="text-link">Conhecer a casa</a></div></div></article>`;
+const cardHTML=c=>`<article class="card" data-id="${esc(c.id)}">${cardMedia(c)}${cardActions(c)}<div class="card-body"><div class="location">${esc(c.cidade)}${c.bairro&&c.bairro!=='Centro'?' · '+esc(c.bairro):''}</div><h3>${cardTitle(c)}</h3><div class="specs">${c.area?`<span>${I.area}${m2(c.area)} m²</span>`:''}${c.s?`<span>${I.bed}${suites(c)}</span>`:''}${c.vagas?`<span>${I.car}${vagas(c)}</span>`:''}</div><div class="card-bottom"><div class="price">${brl(c.valor)}</div><a href="/casa/${encodeURIComponent(c.id)}/" class="text-link">Conhecer a casa</a></div></div></article>`;
 
 const starsRow=(c)=>{
  if(typeof c.googleRating!=='number'||!c.googleReviewsCount)return '';
@@ -376,7 +376,7 @@ const condList=()=>{const H=houses();const used=new Set();
  const extra={};H.filter(h=>!used.has(h.id)).forEach(h=>{(extra[h.cond]=extra[h.cond]||{id:null,nome:h.cond,cidade:h.cidade,bairro:h.bairro,resumo:'',_houses:[]})._houses.push(h)});
  const ord={'Belém':0,'Ananindeua':1,'Marituba':2};
  return [...base,...Object.values(extra)].sort((a,b)=>(b._houses.length>0)-(a._houses.length>0)||(ord[a.cidade]??9)-(ord[b.cidade]??9)||b._houses.length-a._houses.length||a.nome.localeCompare(b.nome,'pt-BR'))};
-const houseLine=h=>{const d=String(h.nome||'').split(' · ').slice(1).join(' · ')||`casa de ${h.q} quartos`;return `<li><a href="casa.html?id=${encodeURIComponent(h.id)}"><span>${esc(h.cond)} · ${esc(d)}</span><strong>${brl(h.valor)}</strong></a></li>`};
+const houseLine=h=>{const d=String(h.nome||'').split(' · ').slice(1).join(' · ')||`casa de ${h.q} quartos`;return `<li><a href="/casa/${encodeURIComponent(h.id)}/"><span>${esc(h.cond)} · ${esc(d)}</span><strong>${brl(h.valor)}</strong></a></li>`};
 const condoHTML=(c,full)=>{const n=c._houses.length,cn=n?c._houses[0].cond:c.nome,lim=full?n:4;const title=c.id?`<a href="condominio.html?id=${c.id}">${esc(c.nome)}</a>`:esc(c.nome);
  const cover=(c.fotosAreasComuns&&c.fotosAreasComuns[0])?`<a class="condo-cover" href="condominio.html?id=${c.id}"><img src="${esc(c.fotosAreasComuns[0].src)}" alt="${esc(c.fotosAreasComuns[0].legenda||('Área comum do '+c.nome))}" loading="lazy"></a>`:'';
  const list=n?`<div class="condo-houses-t">Casas disponíveis aqui · ${n}</div><ul class="condo-houses">${c._houses.slice(0,lim).map(houseLine).join('')}</ul>${n>lim?`<a class="text-link" href="condominio.html?id=${c.id}">Ver as ${n} casas</a>`:''}`:`<p>Sem casas no nosso catálogo no momento.</p><a class="btn secondary" href="${wa(`Olá! Quero uma casa no condomínio ${c.nome}.`)}" target="_blank" rel="noreferrer">Quero uma casa aqui</a>`;
@@ -404,8 +404,8 @@ const popupHTML=(c,hs)=>{
   const loc=`${esc(hs[0].cidade)}${hs[0].bairro&&hs[0].bairro!=='Centro'?' · '+esc(hs[0].bairro):''}`;
   const nota=popupNota(c);
   if(hs.length===1){const h=hs[0];
-    return `<div class="map-card"><strong>${esc(h.cond)}</strong><span class="map-card-det">${esc(houseDetalhe(h))}</span><span class="map-card-loc">${loc}</span><span class="map-card-preco">${brl(h.valor)}</span><a href="casa.html?id=${encodeURIComponent(h.id)}">Ver a casa →</a><small>${nota}</small></div>`;}
-  const lis=hs.map(h=>`<li><a href="casa.html?id=${encodeURIComponent(h.id)}"><span>${esc(houseDetalhe(h))}</span><strong>${brl(h.valor)}</strong></a></li>`).join('');
+    return `<div class="map-card"><strong>${esc(h.cond)}</strong><span class="map-card-det">${esc(houseDetalhe(h))}</span><span class="map-card-loc">${loc}</span><span class="map-card-preco">${brl(h.valor)}</span><a href="/casa/${encodeURIComponent(h.id)}/">Ver a casa →</a><small>${nota}</small></div>`;}
+  const lis=hs.map(h=>`<li><a href="/casa/${encodeURIComponent(h.id)}/"><span>${esc(houseDetalhe(h))}</span><strong>${brl(h.valor)}</strong></a></li>`).join('');
   return `<div class="map-card"><strong>${esc(hs[0].cond)}</strong><span class="map-card-loc">${loc}</span><span class="map-card-det">${hs.length} casas neste condomínio</span><ul class="map-card-list">${lis}</ul><small>${nota}</small></div>`;
 };
 let _vitrineMap,_vitrineLayer;

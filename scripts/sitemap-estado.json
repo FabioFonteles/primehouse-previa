@@ -1,0 +1,550 @@
+{
+"casa/casa-01-montenegro-boulevard": {
+"d": "2026-11-26",
+"h": "7b87f6f8555e"
+},
+"casa/casa-02-montenegro-boulevard": {
+"d": "2026-11-26",
+"h": "87b244a90667"
+},
+"casa/casa-03-castanheira": {
+"d": "2026-11-26",
+"h": "faef56b95c1c"
+},
+"casa/casa-06-jardins-do-lago": {
+"d": "2026-11-26",
+"h": "881f4401c0ed"
+},
+"casa/casa-07-cidade-jardim-2": {
+"d": "2026-11-26",
+"h": "e162459294df"
+},
+"casa/casa-14-porto-marina": {
+"d": "2026-11-26",
+"h": "764dfe791db6"
+},
+"casa/casa-16-porto-marina": {
+"d": "2026-11-26",
+"h": "259f9d95571e"
+},
+"casa/casa-17-porto-marina": {
+"d": "2026-11-26",
+"h": "d95289d21fe9"
+},
+"casa/casa-19-riviera-green": {
+"d": "2026-11-26",
+"h": "35bd7924591a"
+},
+"casa/casa-21-porto-marina": {
+"d": "2026-11-26",
+"h": "277f7402cfec"
+},
+"casa/casa-27-porto-marina": {
+"d": "2026-11-26",
+"h": "5935758af479"
+},
+"casa/casa-28-porto-marina": {
+"d": "2026-11-26",
+"h": "fb508066fd90"
+},
+"casa/casa-31-porto-marina": {
+"d": "2026-11-26",
+"h": "aa8f856749f7"
+},
+"casa/casa-32-porto-marina": {
+"d": "2026-11-26",
+"h": "0e6abd37233a"
+},
+"casa/casa-34-porto-marina": {
+"d": "2026-11-26",
+"h": "5e3ab6cee1fc"
+},
+"casa/casa-35-porto-marina": {
+"d": "2026-11-26",
+"h": "1362535c781d"
+},
+"casa/casa-36-porto-marina": {
+"d": "2026-11-26",
+"h": "240694a7a769"
+},
+"casa/casa-39-porto-marina": {
+"d": "2026-11-26",
+"h": "909d3ba8eb6d"
+},
+"casa/casa-40-porto-marina": {
+"d": "2026-11-26",
+"h": "98f04d55f28d"
+},
+"casa/casa-42-porto-marina": {
+"d": "2026-11-26",
+"h": "c63e37a299bb"
+},
+"casa/casa-47-porto-marina": {
+"d": "2026-11-26",
+"h": "3f806a106ec9"
+},
+"casa/casa-50-porto-marina": {
+"d": "2026-11-26",
+"h": "255f8f8e466a"
+},
+"casa/casa-51-porto-marina": {
+"d": "2026-11-26",
+"h": "9ae3fae6dca0"
+},
+"casa/casa-agua-cristal-11000000": {
+"d": "2026-11-26",
+"h": "0880b5d7a709"
+},
+"casa/casa-agua-cristal-12000000": {
+"d": "2026-11-26",
+"h": "2a99c20ddae2"
+},
+"casa/casa-agua-cristal-6200000": {
+"d": "2026-11-26",
+"h": "6b19e1c2acd6"
+},
+"casa/casa-agua-cristal-8000000": {
+"d": "2026-11-26",
+"h": "ce5711d60e3a"
+},
+"casa/casa-agua-cristal-8500000": {
+"d": "2026-11-26",
+"h": "2faa3703e531"
+},
+"casa/casa-agua-cristal-9800000": {
+"d": "2026-11-26",
+"h": "92ded84e0eee"
+},
+"casa/casa-bl-agua-cristal-9200000": {
+"d": "2026-11-26",
+"h": "6e3f761f67d5"
+},
+"casa/casa-bl-alphaville-960000": {
+"d": "2026-11-26",
+"h": "6f63ea12f583"
+},
+"casa/casa-bl-euroville-1300000": {
+"d": "2026-11-26",
+"h": "9f7ec39b2d7c"
+},
+"casa/casa-bl-euroville-1400000": {
+"d": "2026-11-26",
+"h": "c6d2204257c5"
+},
+"casa/casa-bl-villa-calabria-1200000": {
+"d": "2026-11-26",
+"h": "7e263ad56025"
+},
+"casa/casa-castanheira-3000000": {
+"d": "2026-11-26",
+"h": "4769bc8a82d0"
+},
+"casa/casa-castanheira-3500000": {
+"d": "2026-11-26",
+"h": "0190615365f6"
+},
+"casa/casa-castanheira-7000000": {
+"d": "2026-11-26",
+"h": "46cf70be5ba9"
+},
+"casa/casa-cidade-jardim-1-1300000": {
+"d": "2026-11-26",
+"h": "3775e07d4c92"
+},
+"casa/casa-cidade-jardim-1-1600000": {
+"d": "2026-11-26",
+"h": "0a2c963dd376"
+},
+"casa/casa-cidade-jardim-2-1100000": {
+"d": "2026-11-26",
+"h": "8194804ee5a6"
+},
+"casa/casa-cidade-jardim-2-1200000": {
+"d": "2026-11-26",
+"h": "fca7045e90a2"
+},
+"casa/casa-cristal-ville-6000000": {
+"d": "2026-11-26",
+"h": "2f8b9562cccf"
+},
+"casa/casa-cristal-ville-6000000-842m2": {
+"d": "2026-11-26",
+"h": "6285d494cfaa"
+},
+"casa/casa-cypress-garden-1450000": {
+"d": "2026-11-26",
+"h": "b07cfe6726f5"
+},
+"casa/casa-euroville-1350000": {
+"d": "2026-11-26",
+"h": "680f677aba60"
+},
+"casa/casa-euroville-1380000": {
+"d": "2026-11-26",
+"h": "21f034202627"
+},
+"casa/casa-flor-de-liz-1100000": {
+"d": "2026-11-26",
+"h": "cddd9decf83c"
+},
+"casa/casa-gran-paraiso-700000": {
+"d": "2026-11-26",
+"h": "8b5d0a980085"
+},
+"casa/casa-greenville-2-1300000": {
+"d": "2026-12-05",
+"h": "1dfde4d88b5f"
+},
+"casa/casa-greenville-2300000": {
+"d": "2026-11-26",
+"h": "b7fa475079cf"
+},
+"casa/casa-greenville-2500000": {
+"d": "2026-11-26",
+"h": "b8d3d2adb3e8"
+},
+"casa/casa-greenville-2500000-350m2": {
+"d": "2026-11-26",
+"h": "3bb6e96c2c39"
+},
+"casa/casa-greenville-2700000": {
+"d": "2026-11-26",
+"h": "060a789b58f0"
+},
+"casa/casa-greenville-3500000": {
+"d": "2026-11-26",
+"h": "23275ceeb368"
+},
+"casa/casa-greenville-3500000-825m2": {
+"d": "2026-11-26",
+"h": "bd3e9b2226a0"
+},
+"casa/casa-greenville-exclusive-1000000": {
+"d": "2026-11-26",
+"h": "b0a334f787cd"
+},
+"casa/casa-greenville-exclusive-2000000": {
+"d": "2026-11-26",
+"h": "6439fcf8bce2"
+},
+"casa/casa-greenville-exclusive-990000": {
+"d": "2026-11-26",
+"h": "cf84be8cffa1"
+},
+"casa/casa-jardim-espanha-1200000": {
+"d": "2026-11-26",
+"h": "f9b911d325b8"
+},
+"casa/casa-jardim-espanha-1280000": {
+"d": "2026-11-26",
+"h": "6806509e2a94"
+},
+"casa/casa-jardim-espanha-1950000": {
+"d": "2026-11-26",
+"h": "7409ece9522e"
+},
+"casa/casa-jardim-espanha-850000": {
+"d": "2026-11-26",
+"h": "ae684a80076f"
+},
+"casa/casa-jardim-espanha-950000": {
+"d": "2026-11-26",
+"h": "78299509573c"
+},
+"casa/casa-jardim-portugal-750000": {
+"d": "2026-11-26",
+"h": "2d2fcf5ea613"
+},
+"casa/casa-jardins-coimbra-1900000": {
+"d": "2026-11-26",
+"h": "ab47400769d4"
+},
+"casa/casa-jardins-do-lago-1790000": {
+"d": "2026-11-26",
+"h": "372f6db731e1"
+},
+"casa/casa-lion-ville-890000": {
+"d": "2026-11-26",
+"h": "01ab87a9a3ff"
+},
+"casa/casa-montenegro-boulevard-2500000": {
+"d": "2026-11-26",
+"h": "4740e02494d9"
+},
+"casa/casa-montenegro-boulevard-3600000": {
+"d": "2026-11-26",
+"h": "5ec642645425"
+},
+"casa/casa-montenegro-boulevard-3600000-450m2": {
+"d": "2026-11-26",
+"h": "a992a2751f6d"
+},
+"casa/casa-montenegro-boulevard-3700000": {
+"d": "2026-11-26",
+"h": "95c9f9cc2f60"
+},
+"casa/casa-montenegro-boulevard-3800000": {
+"d": "2026-11-26",
+"h": "82e074857765"
+},
+"casa/casa-montenegro-boulevard-3800000-450m2": {
+"d": "2026-11-26",
+"h": "7ae2b216ae6c"
+},
+"casa/casa-montenegro-boulevard-4500000": {
+"d": "2026-11-26",
+"h": "55458f26a93d"
+},
+"casa/casa-montenegro-boulevard-4500000-450m2": {
+"d": "2026-11-26",
+"h": "a98d5b57ef43"
+},
+"casa/casa-montenegro-boulevard-5000000": {
+"d": "2026-11-26",
+"h": "60f36a365aa3"
+},
+"casa/casa-montenegro-boulevard-5000000-2": {
+"d": "2026-11-26",
+"h": "1d97b6f3c931"
+},
+"casa/casa-montenegro-boulevard-5000000-3": {
+"d": "2026-11-26",
+"h": "532bd318a90d"
+},
+"casa/casa-montenegro-boulevard-5000000-450m2": {
+"d": "2026-11-26",
+"h": "601c35f9130b"
+},
+"casa/casa-montenegro-boulevard-5000000-500m2": {
+"d": "2026-11-26",
+"h": "441ce7ac00ce"
+},
+"casa/casa-montenegro-boulevard-5200000": {
+"d": "2026-11-26",
+"h": "19b2f746eb03"
+},
+"casa/casa-montenegro-boulevard-5200000-b": {
+"d": "2026-11-26",
+"h": "2ced5e5d6d23"
+},
+"casa/casa-montenegro-boulevard-5500000": {
+"d": "2026-11-26",
+"h": "71c1c9572d1f"
+},
+"casa/casa-montenegro-boulevard-5500000-2": {
+"d": "2026-11-26",
+"h": "1fb391d82ca0"
+},
+"casa/casa-montenegro-boulevard-5500000-450m2": {
+"d": "2026-11-26",
+"h": "3113e6b03fae"
+},
+"casa/casa-montenegro-boulevard-5500000-500m2": {
+"d": "2026-11-26",
+"h": "74b00b690eee"
+},
+"casa/casa-montenegro-boulevard-5700000": {
+"d": "2026-11-26",
+"h": "0b234bd3564f"
+},
+"casa/casa-montenegro-boulevard-7000000": {
+"d": "2026-11-26",
+"h": "7730ef3a1040"
+},
+"casa/casa-montenegro-boulevard-8000000": {
+"d": "2026-11-26",
+"h": "6f871fc2e177"
+},
+"casa/casa-oasis-1500000": {
+"d": "2026-12-03",
+"h": "83be13fe4b12"
+},
+"casa/casa-portal-i-690000": {
+"d": "2026-11-26",
+"h": "976616e39139"
+},
+"casa/casa-porto-marina-1250000": {
+"d": "2026-12-06",
+"h": "48c4a9266a8b"
+},
+"casa/casa-porto-marina-1350000": {
+"d": "2026-11-26",
+"h": "5ea7374ddfb9"
+},
+"casa/casa-porto-marina-630000": {
+"d": "2026-11-26",
+"h": "2d68ae2544df"
+},
+"casa/casa-porto-marina-700000-3suites": {
+"d": "2026-11-26",
+"h": "092e921e41a3"
+},
+"casa/casa-porto-marina-730000": {
+"d": "2026-11-26",
+"h": "0b278e7be124"
+},
+"casa/casa-porto-marina-770000-hidro": {
+"d": "2026-11-26",
+"h": "53b8a86d6ec5"
+},
+"casa/casa-porto-marina-780000-solar": {
+"d": "2026-11-26",
+"h": "386893645061"
+},
+"casa/casa-porto-marina-830000": {
+"d": "2026-11-26",
+"h": "8cc1ebce7374"
+},
+"casa/casa-quartzo-1490000": {
+"d": "2026-11-26",
+"h": "d510646c9255"
+},
+"casa/casa-quartzo-1550000": {
+"d": "2026-11-26",
+"h": "e3225d879800"
+},
+"casa/casa-quartzo-2000000": {
+"d": "2026-11-26",
+"h": "45cf547d600c"
+},
+"casa/casa-residencial-arbre-1300000": {
+"d": "2026-11-26",
+"h": "3f85a7f584da"
+},
+"casa/casa-villa-firenze-1500000": {
+"d": "2026-11-26",
+"h": "da7025a0c681"
+},
+"casa/casa-villa-firenze-1680000": {
+"d": "2026-12-04",
+"h": "49d3758199ae"
+},
+"casa/casa-villa-firenze-1700000": {
+"d": "2026-11-26",
+"h": "1040b361dbd1"
+},
+"casa/casa-villa-firenze-850000": {
+"d": "2026-11-26",
+"h": "e94aa15c31c9"
+},
+"condominio/agua-cristal": {
+"d": "2026-11-26",
+"h": "91f6dd20a35d"
+},
+"condominio/alphaville-belem": {
+"d": "2026-11-26",
+"h": "9f0545abc920"
+},
+"condominio/castanheira": {
+"d": "2026-11-26",
+"h": "d6d7082370b0"
+},
+"condominio/cidade-jardim-1": {
+"d": "2026-11-26",
+"h": "0990212e706d"
+},
+"condominio/cidade-jardim-2": {
+"d": "2026-11-26",
+"h": "b180a06a19d5"
+},
+"condominio/cristal-ville": {
+"d": "2026-11-26",
+"h": "b7d812d7d080"
+},
+"condominio/cypress-garden": {
+"d": "2026-11-26",
+"h": "d4a15cb061db"
+},
+"condominio/ecos-paradise": {
+"d": "2026-11-26",
+"h": "2943ac1fc99e"
+},
+"condominio/euroville": {
+"d": "2026-11-26",
+"h": "371efb8c9e82"
+},
+"condominio/flor-de-liz": {
+"d": "2026-11-26",
+"h": "a425604e4014"
+},
+"condominio/gran-paraiso": {
+"d": "2026-11-26",
+"h": "b51f0360c20e"
+},
+"condominio/greenville": {
+"d": "2026-11-26",
+"h": "374c7b21b66a"
+},
+"condominio/greenville-exclusive": {
+"d": "2026-11-26",
+"h": "4c9b2742dd6a"
+},
+"condominio/jardim-espanha": {
+"d": "2026-11-26",
+"h": "68d3ef4a733e"
+},
+"condominio/jardim-portugal": {
+"d": "2026-11-26",
+"h": "b28e299bc165"
+},
+"condominio/jardins-coimbra": {
+"d": "2026-11-26",
+"h": "831bb001f292"
+},
+"condominio/jardins-do-lago": {
+"d": "2026-11-26",
+"h": "aff3a16fae0d"
+},
+"condominio/lago-azul": {
+"d": "2026-11-26",
+"h": "3b7f748174cb"
+},
+"condominio/lion-ville": {
+"d": "2026-11-26",
+"h": "1652d4e04393"
+},
+"condominio/miriti": {
+"d": "2026-11-26",
+"h": "8fd58fd2a721"
+},
+"condominio/montenegro-boulevard": {
+"d": "2026-11-26",
+"h": "fbe8aaf2bd4b"
+},
+"condominio/oasis": {
+"d": "2026-11-26",
+"h": "a39db9da950f"
+},
+"condominio/parkville": {
+"d": "2026-11-26",
+"h": "ba609c66e6f6"
+},
+"condominio/portal-i": {
+"d": "2026-11-26",
+"h": "c3659d3924ab"
+},
+"condominio/porto-marina": {
+"d": "2026-11-26",
+"h": "17042f18cd2e"
+},
+"condominio/quartzo": {
+"d": "2026-11-26",
+"h": "f4e35ce0f5f7"
+},
+"condominio/residencial-arbre": {
+"d": "2026-11-26",
+"h": "db03166167d0"
+},
+"condominio/riviera-green": {
+"d": "2026-11-26",
+"h": "2e6387787e40"
+},
+"condominio/villa-calabria": {
+"d": "2026-11-26",
+"h": "45780f1476b5"
+},
+"condominio/villa-firenze": {
+"d": "2026-11-26",
+"h": "001fa97e22ce"
+}
+}
