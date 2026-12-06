@@ -200,6 +200,7 @@ def condo_page(c, casas_c, title, desc):
             + '<script>PH.mountCondoPage();</script>\n</body></html>\n')
 
 # ---------- home ----------
+GSC_TAG = '<meta name="google-site-verification" content="sGXqxqmn7jc0vuZthDnsGmqrnFCHw3tOYN5KUzs8oew" />'  # Search Console (não remover)
 HOME_TITLE = "Casas em condomínio à venda em Belém e Ananindeua | Prime House"
 HOME_DESC = "Casas à venda em condomínios fechados de Belém, Ananindeua e Marituba, com fotos, preços e mapa. Fale com o corretor da Prime House (CRECI 9493)."
 HOME_LD = {"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Prime House", "url": BASE + "/",
@@ -223,6 +224,8 @@ def atualiza_home(casas, conds):
         s = setmeta(s, a, k, v)
     if 'name="robots"' not in s:
         s = s.replace('<link rel="canonical"', '<meta name="robots" content="index, follow, max-image-preview:large"><link rel="canonical"', 1)
+    s = re.sub(r'<meta name="google-site-verification"[^>]*>', '', s)
+    s = s.replace("<head>", "<head>" + GSC_TAG, 1) if "<head>" in s else s
     ld = f'<script type="application/ld+json">{json.dumps(HOME_LD, ensure_ascii=False)}</script>'
     s = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: ld, s, count=1, flags=re.S)
     cond_lis = "".join(f'<li><a href="/condominio/{c["id"]}/">{esc(c["nome"])} · {esc(c["cidade"])}</a></li>' for c in conds)
