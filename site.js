@@ -20,7 +20,7 @@ const logo=(extra='')=>`<a class="brand brand-image ${extra}" href="index.html" 
 
 // ---------- cabeçalho, rodapé, WhatsApp flutuante ----------
 const header=`<header class="site-header"><div class="wrap header-inner"><div class="header-brand-row">${logo()}<button class="nav-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="header-rule" aria-hidden="true"></div><nav id="site-nav" class="site-nav"><a href="index.html#filtros">Encontre sua casa</a><a href="index.html#mapa">Mapa</a><a href="condominios.html">Conheça os condomínios</a><a class="nav-offer" href="anuncie.html" title="Traga sua casa para o nosso portfólio"><span class="nav-full">Traga sua casa para o nosso portfólio</span><span class="nav-short">Traga sua casa</span></a><a class="nav-cta" href="${wa('Olá, procuro uma casa em condomínio fechado.')}" target="_blank" rel="noreferrer">Fale com o corretor</a></nav></div></header>`;
-const footer=`<footer class="footer"><div class="wrap footer-inner">${logo('footer-brand')}<div class="footer-meta"><div>Fale com o corretor · CRECI 9493<br>WhatsApp <a href="${wa('Olá! Procuro uma casa em condomínio fechado.')}" target="_blank" rel="noreferrer">(91) 98010-1026</a><br>Exija o CRECI</div><div>Belém · Ananindeua · Marituba<br><a href="privacidade.html">Privacidade</a> · <button type="button" data-cadastro class="footer-cadastro">Meu cadastro</button></div></div></div></footer><a class="floating-whatsapp" href="${wa('Olá! Procuro uma casa em condomínio fechado.')}" target="_blank" rel="noopener noreferrer" aria-label="Fale com o corretor pelo WhatsApp" title="Fale com o corretor no WhatsApp">${I.waLogo}</a>`;
+const footer=`<footer class="footer"><div class="wrap footer-inner">${logo('footer-brand')}<div class="footer-meta"><div>Fale com o corretor · CRECI 9493<br>WhatsApp <a href="${wa('Olá! Procuro uma casa em condomínio fechado.')}" target="_blank" rel="noreferrer">(91) 98010-1026</a><br>Exija o CRECI</div><div><a href="/casas-a-venda/belem/">Belém</a> · <a href="/casas-a-venda/ananindeua/">Ananindeua</a> · <a href="/casas-a-venda/marituba/">Marituba</a><br><a href="/casas-a-venda/">Buscar por região e preço</a> · <a href="/condominios.html">Condomínios</a><br><a href="privacidade.html">Privacidade</a> · <button type="button" data-cadastro class="footer-cadastro">Meu cadastro</button></div></div></div></footer><a class="floating-whatsapp" href="${wa('Olá! Procuro uma casa em condomínio fechado.')}" target="_blank" rel="noopener noreferrer" aria-label="Fale com o corretor pelo WhatsApp" title="Fale com o corretor no WhatsApp">${I.waLogo}</a>`;
 document.body.insertAdjacentHTML('afterbegin',header);
 (function(){
  const path0=(location.pathname.split('/').pop()||'index.html');
@@ -316,7 +316,9 @@ const condName=c=>c.cond;
 const photoList=c=>Array.isArray(c.img)?c.img.filter(Boolean):[];
 const photoAttr=c=>photoList(c).map(encodeURIComponent).join(' ');
 const cardDots=c=>{const n=photoList(c).length;return n>1?`<span class="card-dots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i===0?' class="on"':''}></i>`).join('')}</span>`:''};
-const cardMedia=c=>`<a class="card-media" href="/casa/${encodeURIComponent(c.id)}/" data-photos="${photoAttr(c)}"><span class="card-shots"><img class="card-shot is-on" src="${esc(photoList(c)[0]||'')}" alt="Fachada da casa no ${esc(c.cond)}" loading="lazy"><img class="card-shot" alt="" aria-hidden="true"></span><span class="tag">${esc(c.cond)}</span>${cardDots(c)}</a>`;
+/* Miniaturas geradas por scripts/gerar_seo.py (thumbs.js): versão menor para cards e galerias. */
+const thumbSet=(src,sizes)=>{const t=(window.PH_THUMBS||{})[src];return t?` srcset="${esc(t[0])} ${t[1]}w, ${esc(src)} ${t[2]}w" sizes="${sizes}"`:''};
+const cardMedia=c=>`<a class="card-media" href="/casa/${encodeURIComponent(c.id)}/" data-photos="${photoAttr(c)}"><span class="card-shots"><img class="card-shot is-on" src="${esc(photoList(c)[0]||'')}"${thumbSet(photoList(c)[0]||'','(max-width:800px) 100vw, 420px')} width="800" height="600" alt="Casa à venda no ${esc(c.cond)}${c.bairro&&c.bairro!=='Centro'?', '+esc(c.bairro):''}, ${esc(c.cidade)}" loading="lazy" decoding="async"><img class="card-shot" alt="" aria-hidden="true"></span><span class="tag">${esc(c.cond)}</span>${cardDots(c)}</a>`;
 const cardActions=c=>`<div class="card-actions"><button type="button" class="card-act card-fav" data-fav="${esc(c.id)}" aria-label="Salvar nos favoritos" aria-pressed="false" title="Salvar nos favoritos">${I.heart}</button><button type="button" class="card-act card-cmp" data-cmp="${esc(c.id)}" aria-label="Comparar esta casa" aria-pressed="false" title="Comparar">${I.cmp}<span>Comparar</span></button></div>`;
 const cardTitle=c=>{const d=String(c.nome||'').split(' · ').slice(1).join(' · ');if(c.q)return `${esc(c.cond)} · ${c.q} quartos`;return d?`${esc(c.cond)} · ${esc(d)}`:esc(c.cond)};
 const cardHTML=c=>`<article class="card" data-id="${esc(c.id)}">${cardMedia(c)}${cardActions(c)}<div class="card-body"><div class="location">${esc(c.cidade)}${c.bairro&&c.bairro!=='Centro'?' · '+esc(c.bairro):''}</div><h3>${cardTitle(c)}</h3><div class="specs">${c.area?`<span>${I.area}${m2(c.area)} m²</span>`:''}${c.s?`<span>${I.bed}${suites(c)}</span>`:''}${c.vagas?`<span>${I.car}${vagas(c)}</span>`:''}</div><div class="card-bottom"><div class="price">${brl(c.valor)}</div><a href="/casa/${encodeURIComponent(c.id)}/" class="text-link">Conhecer a casa</a></div></div></article>`;
@@ -346,7 +348,7 @@ const amenityBlock=(title,arr)=>arr&&arr.length?`<div class="amenity-col"><h3>${
 const photosBlock=c=>{
  const fotos=c.fotosAreasComuns||[];
  if(!fotos.length)return '';
- return `<div class="condo-photos">${fotos.map((f,i)=>`<button type="button" data-lx="${i}" aria-label="${esc(f.legenda||'Ampliar foto')}"><img src="${esc(f.src)}" alt="${esc(f.legenda||('Área comum do '+c.nome))}" loading="lazy"><span>${esc(f.legenda||'')}</span></button>`).join('')}</div>`;
+ return `<div class="condo-photos">${fotos.map((f,i)=>`<button type="button" data-lx="${i}" aria-label="${esc(f.legenda||'Ampliar foto')}"><img src="${esc(f.src)}"${thumbSet(f.src,'(max-width:800px) 100vw, 660px')} alt="${esc((f.legenda||'Área comum')+' · condomínio '+c.nome)}"${i?' loading="lazy" decoding="async"':' fetchpriority="high"'}><span>${esc(f.legenda||'')}</span></button>`).join('')}</div>`;
 };
 const openCondoLightbox=(fotos,start)=>{
  let i=start||0;
@@ -377,10 +379,10 @@ const condList=()=>{const H=houses();const used=new Set();
  const ord={'Belém':0,'Ananindeua':1,'Marituba':2};
  return [...base,...Object.values(extra)].sort((a,b)=>(b._houses.length>0)-(a._houses.length>0)||(ord[a.cidade]??9)-(ord[b.cidade]??9)||b._houses.length-a._houses.length||a.nome.localeCompare(b.nome,'pt-BR'))};
 const houseLine=h=>{const d=String(h.nome||'').split(' · ').slice(1).join(' · ')||`casa de ${h.q} quartos`;return `<li><a href="/casa/${encodeURIComponent(h.id)}/"><span>${esc(h.cond)} · ${esc(d)}</span><strong>${brl(h.valor)}</strong></a></li>`};
-const condoHTML=(c,full)=>{const n=c._houses.length,cn=n?c._houses[0].cond:c.nome,lim=full?n:4;const title=c.id?`<a href="condominio.html?id=${c.id}">${esc(c.nome)}</a>`:esc(c.nome);
- const cover=(c.fotosAreasComuns&&c.fotosAreasComuns[0])?`<a class="condo-cover" href="condominio.html?id=${c.id}"><img src="${esc(c.fotosAreasComuns[0].src)}" alt="${esc(c.fotosAreasComuns[0].legenda||('Área comum do '+c.nome))}" loading="lazy"></a>`:'';
- const list=n?`<div class="condo-houses-t">Casas disponíveis aqui · ${n}</div><ul class="condo-houses">${c._houses.slice(0,lim).map(houseLine).join('')}</ul>${n>lim?`<a class="text-link" href="condominio.html?id=${c.id}">Ver as ${n} casas</a>`:''}`:`<p>Sem casas no nosso catálogo no momento.</p><a class="btn secondary" href="${wa(`Olá! Quero uma casa no condomínio ${c.nome}.`)}" target="_blank" rel="noreferrer">Quero uma casa aqui</a>`;
- return `<article class="condo">${cover}<div class="condo-body"><div class="location">${esc(c.cidade)}${c.bairro?' · '+esc(c.bairro):''}</div><h3>${title}</h3>${starsRow(c)}<p>${esc(c.resumo||'Registre seu interesse para receber atendimento e buscar uma casa neste condomínio.')}</p>${list}<div class="condo-links">${c.maps?`<a class="text-link" href="${c.maps}" target="_blank" rel="noreferrer">Ver no Google Maps</a>`:''}${c.id?`<a class="text-link" href="condominio.html?id=${c.id}">Conhecer o condomínio</a>`:''}</div>${c.resumo?'<p style="font-size:12px">Informações do material dos imóveis.</p>':''}</div></article>`};
+const condoHTML=(c,full)=>{const n=c._houses.length,cn=n?c._houses[0].cond:c.nome,lim=full?n:4;const title=c.id?`<a href="/condominio/${c.id}/">${esc(c.nome)}</a>`:esc(c.nome);
+ const cover=(c.fotosAreasComuns&&c.fotosAreasComuns[0])?`<a class="condo-cover" href="/condominio/${c.id}/"><img src="${esc(c.fotosAreasComuns[0].src)}"${thumbSet(c.fotosAreasComuns[0].src,'(max-width:800px) 100vw, 420px')} alt="${esc((c.fotosAreasComuns[0].legenda||'Área comum')+' · condomínio '+c.nome)}" loading="lazy" decoding="async"></a>`:'';
+ const list=n?`<div class="condo-houses-t">Casas disponíveis aqui · ${n}</div><ul class="condo-houses">${c._houses.slice(0,lim).map(houseLine).join('')}</ul>${n>lim?`<a class="text-link" href="/condominio/${c.id}/">Ver as ${n} casas</a>`:''}`:`<p>Sem casas no nosso catálogo no momento.</p><a class="btn secondary" href="${wa(`Olá! Quero uma casa no condomínio ${c.nome}.`)}" target="_blank" rel="noreferrer">Quero uma casa aqui</a>`;
+ return `<article class="condo">${cover}<div class="condo-body"><div class="location">${esc(c.cidade)}${c.bairro?' · '+esc(c.bairro):''}</div><h3>${title}</h3>${starsRow(c)}<p>${esc(c.resumo||'Registre seu interesse para receber atendimento e buscar uma casa neste condomínio.')}</p>${list}<div class="condo-links">${c.maps?`<a class="text-link" href="${c.maps}" target="_blank" rel="noreferrer">Ver no Google Maps</a>`:''}${c.id?`<a class="text-link" href="/condominio/${c.id}/">Conhecer o condomínio</a>`:''}</div>${c.resumo?'<p style="font-size:12px">Informações do material dos imóveis.</p>':''}</div></article>`};
 // ---------- mapa (Leaflet, no estilo do HomeTrack, paleta Prime House) ----------
 const curtoPreco=v=>{
   if(v>=1e6){const n=v/1e6;let s;if(n>=10)s=String(Math.round(n));
@@ -408,6 +410,31 @@ const popupHTML=(c,hs)=>{
   const lis=hs.map(h=>`<li><a href="/casa/${encodeURIComponent(h.id)}/"><span>${esc(houseDetalhe(h))}</span><strong>${brl(h.valor)}</strong></a></li>`).join('');
   return `<div class="map-card"><strong>${esc(hs[0].cond)}</strong><span class="map-card-loc">${loc}</span><span class="map-card-det">${hs.length} casas neste condomínio</span><ul class="map-card-list">${lis}</ul><small>${nota}</small></div>`;
 };
+/* Leaflet só é baixado quando o mapa chega perto da tela (melhora o carregamento no celular). */
+const LEAF_CSS='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',LEAF_JS='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+let _leafP=null;
+const loadLeaflet=()=>{
+  if(typeof L!=='undefined')return Promise.resolve();
+  if(_leafP)return _leafP;
+  const css=new Promise(res=>{
+    if(document.querySelector('link[href="'+LEAF_CSS+'"]'))return res();
+    const l=document.createElement('link');l.rel='stylesheet';l.href=LEAF_CSS;l.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';l.crossOrigin='';
+    l.onload=l.onerror=()=>res();document.head.appendChild(l);
+  });
+  const js=new Promise((res,rej)=>{
+    const sc=document.createElement('script');sc.src=LEAF_JS;sc.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';sc.crossOrigin='';
+    sc.onload=()=>res();sc.onerror=()=>rej(new Error('leaflet'));document.head.appendChild(sc);
+  });
+  _leafP=Promise.all([css,js]).catch(e=>{_leafP=null;throw e});
+  return _leafP;
+};
+const whenNear=(el,fn)=>{
+  if(!el)return;
+  if(!('IntersectionObserver'in window)){fn();return}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn()}},{rootMargin:'600px 0px'});
+  io.observe(el);
+};
+let _mapWait=false,_mapPend=null;
 let _vitrineMap,_vitrineLayer;
 const initVitrineMap=()=>{
   if(_vitrineMap||typeof L==='undefined')return _vitrineMap;
@@ -420,6 +447,11 @@ const initVitrineMap=()=>{
   return _vitrineMap;
 };
 const pintaMapa=houses=>{
+  if(typeof L==='undefined'){
+    _mapPend=houses;
+    if(!_mapWait){_mapWait=true;whenNear(document.getElementById('mapa-canvas'),()=>loadLeaflet().then(()=>pintaMapa(_mapPend)).catch(()=>{_mapWait=false}))}
+    return;
+  }
   if(!initVitrineMap()||!_vitrineLayer)return;
   _vitrineLayer.clearLayers();
   const groups=new Map();
@@ -445,6 +477,7 @@ const pintaMapa=houses=>{
 };
 const mountMiniMap=(elId,target)=>{
   const el=document.getElementById(elId),c=coordsOf(target);
+  if(el&&c&&typeof L==='undefined'){whenNear(el,()=>loadLeaflet().then(()=>mountMiniMap(elId,target)).catch(()=>{if(el.parentElement)el.parentElement.hidden=true}));return null;}
   if(!el||!c||typeof L==='undefined'){if(el&&el.parentElement)el.parentElement.hidden=true;return null;}
   const m=L.map(elId,{scrollWheelZoom:false}).setView([c.lat,c.lng],14);
   leafletTiles(m);
@@ -508,7 +541,7 @@ attachLeadAPI();
     const photos=st.photos; if(!photos.length)return;
     idx=(idx+photos.length)%photos.length;
     const shots=[...media.querySelectorAll('.card-shot')];
-    if(shots.length<2){if(shots[0])shots[0].src=photos[idx];st.idx=idx;dots(media,idx);return}
+    if(shots.length<2){if(shots[0]){shots[0].removeAttribute('srcset');shots[0].src=photos[idx]}st.idx=idx;dots(media,idx);return}
     const on=shots.find(s=>s.classList.contains('is-on'))||shots[0];
     const off=shots.find(s=>s!==on)||shots[1];
     if(off.getAttribute('src')===photos[idx]&&off.classList.contains('is-on')){st.idx=idx;dots(media,idx);return}
@@ -519,7 +552,7 @@ attachLeadAPI();
       dots(media,idx);
       preload(photos[(idx+1)%photos.length]);
     };
-    off.src=photos[idx];
+    off.removeAttribute('srcset');off.src=photos[idx];
     if(off.complete)flip();
     else off.onload=()=>{off.onload=null;flip()};
   };

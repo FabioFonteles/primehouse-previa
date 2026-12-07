@@ -356,7 +356,7 @@
       const xs=houseHighlights(h);
       return xs.length?`<ul class="ph-chips">${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'—';
     };
-    grid.innerHTML=`<div class="ph-cmp-table-wrap"><table class="ph-cmp-table"><thead><tr><th></th>${list.map(h=>`<td><a class="ph-cmp-photo" href="/casa/${encodeURIComponent(h.id)}/"><img src="${esc(h.img[0])}" alt="Fachada da casa no ${esc(h.cond)}"></a><strong>Casa no ${esc(h.cond)}</strong></td>`).join('')}</tr></thead><tbody>
+    grid.innerHTML=`<div class="ph-cmp-table-wrap"><table class="ph-cmp-table"><thead><tr><th></th>${list.map(h=>`<td><a class="ph-cmp-photo" href="/casa/${encodeURIComponent(h.id)}/"><img src="${esc(h.img[0])}" alt="Casa à venda no ${esc(h.cond)}"></a><strong>Casa no ${esc(h.cond)}</strong></td>`).join('')}</tr></thead><tbody>
       ${row('Condomínio',h=>esc(h.cond))}
       ${row('Cidade / Bairro',h=>esc(houseCity(h)))}
       ${row('Valor',h=>brl(h.valor))}
@@ -393,7 +393,7 @@
       return;
     }
     box.innerHTML=hello+list.map(h=>`<article class="ph-fav-item">
-      <a href="/casa/${encodeURIComponent(h.id)}/"><img src="${esc(h.img[0])}" alt="Fachada da casa no ${esc(h.cond)}"></a>
+      <a href="/casa/${encodeURIComponent(h.id)}/"><img src="${esc(h.img[0])}" alt="Casa à venda no ${esc(h.cond)}"></a>
       <div><a href="/casa/${encodeURIComponent(h.id)}/"><strong>Casa no ${esc(h.cond)}</strong></a>
       <small>${esc(houseCity(h))} · ${esc(houseBrief(h))}</small>
       <div class="price">${brl(h.valor)}</div></div>
@@ -649,7 +649,7 @@ Pode me confirmar um horário?`;
         <button type="button" class="card-act card-fav" data-fav="${esc(c.id)}" aria-label="Salvar nos favoritos" aria-pressed="false" title="Salvar nos favoritos">${I.heart||''}<span class="ph-fav-label">Favoritar</span></button>
         <button type="button" class="card-act card-cmp" data-cmp="${esc(c.id)}" aria-label="Comparar esta casa" aria-pressed="false" title="Comparar">${I.cmp||''}<span>Comparar</span></button>
       </div></div></div>
-      <img class="detail-photo" id="ph" src="${esc(c.img[0])}" alt="Casa no ${esc(c.cond)}, foto 1">
+      <img class="detail-photo" id="ph" src="${esc(c.img[0])}" alt="Casa à venda no ${esc(c.cond)}, ${esc(c.bairro&&c.bairro!=='Centro'?c.bairro+', '+c.cidade:c.cidade)} · foto 1 de ${c.img.length}" fetchpriority="high">
       <div class="thumbs" id="th">${c.img.map((s,i)=>`<button type="button" class="${i?'':'active'}" aria-label="Ver foto ${i+1}" data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('')}</div>
       <div class="detail-layout"><div>
         <h2>Espaço para viver bem.</h2>
@@ -670,7 +670,7 @@ Pode me confirmar um horário?`;
       </aside></div>
       <section class="map-detail" id="mapa-casa"${coords?'':' hidden'}><h2>Localização aproximada</h2><p>Ponto do condomínio ${esc(c.cond)}, em ${esc(c.cidade)}${c.bairro&&c.bairro!=='Centro'?' · '+esc(c.bairro):''}. A localização da casa não é exibida.</p><div id="mapa-canvas" class="map-canvas map-canvas-detail" role="region" aria-label="Mapa do condomínio"></div></section>`;
     const photo=$('ph'),bs=[...document.querySelectorAll('#th button')];let cur=0;
-    const show=i=>{cur=(i+c.img.length)%c.img.length;photo.classList.add('fade');setTimeout(()=>{photo.src=c.img[cur];photo.alt=`Casa no ${c.cond}, foto ${cur+1}`;photo.classList.remove('fade')},150);bs.forEach((b,k)=>b.classList.toggle('active',k===cur));if(bs[cur])bs[cur].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})};
+    const show=i=>{cur=(i+c.img.length)%c.img.length;photo.classList.add('fade');setTimeout(()=>{photo.src=c.img[cur];photo.alt=`Casa à venda no ${c.cond}, ${c.bairro&&c.bairro!=='Centro'?c.bairro+', '+c.cidade:c.cidade} · foto ${cur+1} de ${c.img.length}`;photo.classList.remove('fade')},150);bs.forEach((b,k)=>b.classList.toggle('active',k===cur));if(bs[cur])bs[cur].scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})};
     bs.forEach(b=>b.onclick=()=>show(+b.dataset.i));
     if(photo)photo.onclick=()=>show(cur+1);
     document.addEventListener('keydown',e=>{

@@ -612,3 +612,20 @@ body.ph-lock{overflow:hidden}
   border-bottom:1px solid transparent;
 }
 .ph-fav-hello .ph-edit-lead:hover{border-bottom-color:var(--gold)}
+
+/* páginas de busca (casas-a-venda), trilha e links internos — gerado junto com scripts/seo_buscas.py */
+.ph-crumbs{font-size:13px;color:var(--muted);margin:0 0 22px}.ph-crumbs a{border-bottom:1px solid var(--border)}
+.ph-lp h1{font-size:clamp(34px,4.4vw,58px);max-width:900px}
+.ph-lp .lp-intro{max-width:760px;color:var(--muted);margin-top:15px;line-height:1.65}
+.ph-lp .lp-intro p+p{margin-top:10px}
+.ph-lp-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ph-lp-list a{border-bottom:1px solid var(--border);padding-bottom:3px}
+.ph-related{padding-top:10px;padding-bottom:40px}
+.ph-related h2{font-size:clamp(24px,2.4vw,34px);margin-bottom:18px}
+.ph-related ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;font-size:15px}
+.ph-related ul a,.ph-tags a{border-bottom:1px solid var(--border);padding-bottom:2px}
+.ph-tags{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--muted);margin:0;padding:0;list-style:none}
+.ph-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 30px}
+.ph-hub-grid h3{font-size:22px;margin-bottom:12px}
+
+.ph-hub-h{font-size:22px;margin-bottom:12px}

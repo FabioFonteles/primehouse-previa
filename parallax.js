@@ -367,17 +367,18 @@
 
   const applyLayers=(intensity)=>{
     const vh=window.innerHeight||1;
+    const scale=isMobile()?1.12:1.16;
+    const todo=[];
     layers.forEach(layer=>{
       const box=layer.media||layer.el;
       const r=box.getBoundingClientRect();
       if(r.bottom<-80||r.top>vh+80)return;
       if(layer.kind==='card'&&layer.media&&layer.media.classList.contains('is-hovering'))return;
-      const scale=isMobile()?1.12:1.16;
       const slack=(Math.max(box.offsetHeight||r.height,1)*(scale-1)/2)*0.8;
       const t=(vh/2-(r.top+r.height/2))/vh;
-      const shift=clamp(t*56*intensity,-slack,slack);
-      layer.el.style.transform=`translate3d(0,${shift.toFixed(2)}px,0) scale(${scale})`;
+      todo.push([layer.el,clamp(t*56*intensity,-slack,slack)]);
     });
+    todo.forEach(([el,shift])=>{el.style.transform=`translate3d(0,${shift.toFixed(2)}px,0) scale(${scale})`});
   };
 
   const update=()=>{
@@ -385,11 +386,16 @@
     if(reduceMq.matches)return;
     const now=performance.now();
     if(introActive)applyOpen(now);
-    const y=window.scrollY||0;
-    const intensity=isMobile()?0.6:1;
-    applyHero(y,intensity);
-    applyLayers(intensity);
-    if(introActive)requestTick();
+    /* Com a tela preta da abertura cobrindo tudo (antes do voo), não há o que mover no site:
+       pula o parallax e, quando a cena da abertura termina, para o rAF até o visitante interagir. */
+    const covered=introActive&&!flying&&introT0!=null&&!!openLayer;
+    if(!covered){
+      const y=window.scrollY||0;
+      const intensity=isMobile()?0.6:1;
+      applyHero(y,intensity);
+      applyLayers(intensity);
+    }
+    if(introActive&&(flying||!readyToEnter||pendingEnter||introT0==null))requestTick();
   };
 
   const requestTick=()=>{
