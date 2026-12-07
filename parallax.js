@@ -130,8 +130,40 @@
     return {l,t,w,h};
   };
 
+  /* Mesma curva do easeCine (.22,.08,.22,1) e mesmos tempos, mas como transição CSS (compositor). */
+  let cssScene=false,sceneT=0;
+  const CINE='cubic-bezier(.22,.08,.22,1)';
+  const startCssScene=()=>{
+    if(!openLogo)return;
+    cssScene=true;
+    openLogo.style.transformOrigin='50% 50%';
+    openLogo.style.transform='translate3d(0,0,0) scale(0.9400)';
+    openLogo.style.opacity='0';
+    void openLogo.offsetWidth;
+    openLogo.style.transition=`opacity ${T_LOGO_END-T_LOGO}ms ${CINE} ${T_LOGO}ms, transform ${T_LOGO_END-T_LOGO}ms ${CINE} ${T_LOGO}ms`;
+    openLogo.style.opacity='1';
+    openLogo.style.transform='translate3d(0,0,0) scale(1.0000)';
+    if(openLine){
+      openLine.style.transition=`opacity ${T_LINE_END-T_LINE}ms ${CINE} ${T_LINE}ms, transform ${T_LINE_END-T_LINE}ms ${CINE} ${T_LINE}ms`;
+      openLine.style.transform='scaleX(1.0000)';
+      openLine.style.opacity='0.950';
+    }
+    if(openDesc){
+      openDesc.style.transition=`opacity ${T_DESC_END-T_DESC}ms ${CINE} ${T_DESC}ms`;
+      openDesc.style.opacity='1';
+    }
+    clearTimeout(sceneT);
+    sceneT=setTimeout(()=>{
+      readyToEnter=true;
+      if(pendingEnter)startFly();
+    },T_DESC_END);
+  };
+  const endCssScene=()=>{
+    [openLogo,openLine,openDesc].forEach(el=>{if(el)el.style.transition='none'});
+  };
   const startFly=(now)=>{
     if(flying||handed||!introActive)return;
+    if(cssScene)endCssScene();
     flying=true;
     flyT0=now!=null?now:performance.now();
     flyFrom=placeCenter();
@@ -232,6 +264,10 @@
     if(!introActive||!openLogo)return;
     if(introT0==null)return;
 
+    if(!flying&&cssScene){
+      if(readyToEnter&&pendingEnter)startFly(now);
+      if(!flying)return;
+    }
     if(!flying){
       const ms=now-introT0;
       const p=ms<T_LOGO?0:easeCine(clamp((ms-T_LOGO)/(T_LOGO_END-T_LOGO),0,1));
@@ -330,13 +366,14 @@
 
   const beginIntro=()=>{
     introActive=true;introT0=null;flyFrom=null;flyTo=null;handed=false;
-    flying=false;flyT0=null;readyToEnter=false;pendingEnter=false;
+    flying=false;flyT0=null;readyToEnter=false;pendingEnter=false;cssScene=false;
     root.classList.add('ph-px-intro');
     mountOpen();
     bindEnter();
     const kick=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
       introT0=performance.now();
       placeCenter();
+      startCssScene();
       requestTick();
     }));
     /* A logo da abertura não depende da foto da capa; a revelação do site espera a foto, sem atrasar a cena preta. */
@@ -395,7 +432,7 @@
       applyHero(y,intensity);
       applyLayers(intensity);
     }
-    if(introActive&&(flying||!readyToEnter||pendingEnter||introT0==null))requestTick();
+    if(introActive&&(flying||introT0==null||(!cssScene&&(!readyToEnter||pendingEnter))))requestTick();
   };
 
   const requestTick=()=>{
