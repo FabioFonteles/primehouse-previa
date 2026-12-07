@@ -347,7 +347,7 @@ HOME_LD = {"@context": "https://schema.org", "@graph": [
      "identifier": {"@type": "PropertyValue", "propertyID": "CRECI", "value": "9493"}},
     {"@type": "WebSite", "@id": BASE + "/#site", "url": BASE + "/", "name": "Prime House", "inLanguage": "pt-BR", "publisher": {"@id": BASE + "/#prime-house"}},
 ]}
-SAME_AS = []  # URL pública do Perfil da Empresa no Google (maps.app.goo.gl/... ou g.page/...) quando disponível
+SAME_AS = ["https://share.google/WaO8HK9VfRpjhgesi"]  # URL pública do Perfil da Empresa no Google (maps.app.goo.gl/... ou g.page/...) quando disponível
 if SAME_AS:
     HOME_LD["@graph"][0]["sameAs"] = SAME_AS
 
