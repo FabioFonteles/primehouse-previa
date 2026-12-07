@@ -288,6 +288,7 @@ def lp_page(d, ctx):
     corpo = (f'<main class="section wrap ph-lp">{SB.crumbs_html(trilha)}\n'
              f'<div class="section-head"><div><div class="eyebrow">{esc(d["eyebrow"])}</div><h1>{esc(d["h1"])}</h1>\n'
              f'<div class="lp-intro"><p>{esc(p1)}</p><p>{esc(p2)}</p><p>{esc(p3)}</p></div></div><small>{SB.plural(len(hs), "imóvel", "imóveis")} na seleção</small></div>\n'
+             f'<h2 class="ph-sr">{esc(d["h1"])}: lista de casas</h2>'
              f'<div class="grid" id="lp-grid" data-ids="{" ".join(h["id"] for h in hs)}"><ul class="ph-lp-list">{lis}</ul></div>\n'
              '</main>\n'
              f'<section class="wrap ph-related" aria-label="Mais buscas"><h2>Condomínios nesta seleção</h2><ul>{conds_lis}</ul>\n'
