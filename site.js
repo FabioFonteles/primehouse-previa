@@ -300,7 +300,13 @@ document.getElementById('reg-f').addEventListener('submit',e=>{
 });
 if(!document.body.dataset.noinvite&&ss('ph-balao')!=='0'&&!hasLeadProfile()){
   const kick=()=>{if(!reg.classList.contains('on'))showBub()};
-  const waitIntro=()=>{if(introOn()){requestAnimationFrame(waitIntro);return}setTimeout(kick,800)};
+  /* Espera a abertura terminar observando a classe do <html> (sem rAF a cada quadro). */
+  const waitIntro=()=>{
+    if(!introOn()){setTimeout(kick,800);return}
+    let done=false;const go=()=>{if(done||introOn())return;done=true;mo.disconnect();clearInterval(iv);setTimeout(kick,800)};
+    const mo=new MutationObserver(go);mo.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    const iv=setInterval(go,500);
+  };
   if(introOn())waitIntro();
   else setTimeout(kick,1100);
 }
