@@ -91,30 +91,6 @@
 "d": "2026-12-07",
 "h": "b670b92e0158"
 },
-"casa/casa-agua-cristal-11000000": {
-"d": "2026-12-07",
-"h": "9ab6f2a02a8d"
-},
-"casa/casa-agua-cristal-12000000": {
-"d": "2026-12-07",
-"h": "53b7603a16e4"
-},
-"casa/casa-agua-cristal-8000000": {
-"d": "2026-12-07",
-"h": "57154778e739"
-},
-"casa/casa-agua-cristal-8500000": {
-"d": "2026-12-07",
-"h": "12b64726da64"
-},
-"casa/casa-agua-cristal-9800000": {
-"d": "2026-12-07",
-"h": "719c03d9103d"
-},
-"casa/casa-bl-agua-cristal-9200000": {
-"d": "2026-12-07",
-"h": "5ac44e81aa57"
-},
 "casa/casa-bl-alphaville-960000": {
 "d": "2026-12-07",
 "h": "aedc8db88f8f"
@@ -409,7 +385,7 @@
 },
 "condominio/agua-cristal": {
 "d": "2026-12-11",
-"h": "18b9e7a9477c"
+"h": "19ce1e84a35a"
 },
 "condominio/alphaville-belem": {
 "d": "2026-12-07",
@@ -532,16 +508,16 @@
 "h": "63d2552a0495"
 },
 "lp/3-suites": {
-"d": "2026-12-10",
-"h": "139ba88670b4"
+"d": "2026-12-11",
+"h": "2901970cbaee"
 },
 "lp/4-suites": {
 "d": "2026-12-11",
-"h": "13151de0c80f"
+"h": "c32ce565c9f1"
 },
 "lp/acima-de-2-milhoes": {
 "d": "2026-12-11",
-"h": "442bb00fa34f"
+"h": "c9f5a718fb7e"
 },
 "lp/ananindeua": {
 "d": "2026-12-10",
@@ -557,7 +533,7 @@
 },
 "lp/belem": {
 "d": "2026-12-11",
-"h": "ad8ee4fbfd3b"
+"h": "e0d0280bad32"
 },
 "lp/br-316": {
 "d": "2026-12-07",
@@ -565,22 +541,18 @@
 },
 "lp/com-piscina": {
 "d": "2026-12-11",
-"h": "dc94fd1f3f0c"
+"h": "33f162484345"
 },
 "lp/coqueiro": {
 "d": "2026-12-10",
 "h": "1f5dd3e63e9b"
-},
-"lp/mangueirao": {
-"d": "2026-12-11",
-"h": "52a808d45a79"
 },
 "lp/tapana-icoaraci": {
 "d": "2026-12-10",
 "h": "2339125200fc"
 },
 "lp/terreas": {
-"d": "2026-12-07",
-"h": "291f938ef51b"
+"d": "2026-12-11",
+"h": "ede2f7925333"
 }
 }
